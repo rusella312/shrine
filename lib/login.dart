@@ -35,10 +35,11 @@ class _LoginPageState extends State<LoginPage> {
             const SizedBox(height: 80.0),
             Column(
               children: <Widget>[
-                const Icon(
-                  Icons.diamond,
+                Icon(
+                  // === CAMBIO: ÍCONO DELINEADO ===
+                  Icons.diamond_outlined, // Diamante de contorno
                   size: 80,
-                  color: Colors.blue,
+                  color: const Color(0xFF42212C), // Color marrón oscuro
                 ),
                 const SizedBox(height: 16.0),
                 Text(
@@ -48,29 +49,25 @@ class _LoginPageState extends State<LoginPage> {
               ],
             ),
             const SizedBox(height: 120.0),
-            // TODO: Add TextField widgets (101)
-// [Name]
-TextField(
-  controller: _usernameController,
-  decoration: const InputDecoration(
-    // Removed filled: true
-    labelText: 'Username',
-  ),
-),
-// spacer
-const SizedBox(height: 12.0),
-// [Password]
-TextField(
-  controller: _passwordController,
-  decoration: const InputDecoration(
-    // Removed filled: true
-    labelText: 'Password',
-  ),
-  obscureText: true,
-),
-            // TODO: Remove filled: true values (103)
-            // TODO: Add TextField widgets (101)
-            // TODO: Add button bar (101)
+            // [Name]
+            TextField(
+              controller: _usernameController,
+              decoration: const InputDecoration(
+                // Removed filled: true
+                labelText: 'Username',
+              ),
+            ),
+            // spacer
+            const SizedBox(height: 12.0),
+            // [Password]
+            TextField(
+              controller: _passwordController,
+              decoration: const InputDecoration(
+                // Removed filled: true
+                labelText: 'Password',
+              ),
+              obscureText: true,
+            ),
             const SizedBox(height: 12.0),
             OverflowBar(
               alignment: MainAxisAlignment.end,
@@ -87,7 +84,7 @@ TextField(
                       borderRadius: BorderRadius.all(Radius.circular(7.0)),
                     ),
                   ),
-                ),
+                ), // Corregido: Coma necesaria para separar del ElevatedButton
                 ElevatedButton(
                   child: const Text('NEXT'),
                   onPressed: () {
